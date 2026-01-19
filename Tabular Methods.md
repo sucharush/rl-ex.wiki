@@ -188,30 +188,30 @@ $$
 
 ### **4. Optimal Policies and Optimal Value Functions**
 
-- **Optimal state-value function** $v_*$: $v_*(s) \doteq \max_\pi v_\pi(s)$
+- **Optimal state-value function** $v_\ast$: $v_\ast(s) \doteq \max_\pi v_\pi(s)$
 
-- **Optimal action-value function** $q_*$:: $q_*(s, a) \doteq \max_\pi q_\pi(s, a)$
+- **Optimal action-value function** $q_\ast$:: $q_\ast(s, a) \doteq \max_\pi q_\pi(s, a)$
 
-- **Bellman Optimality Equation for** $q_*$: $q_*(s, a) = \mathbb{E} \left[ R_{t+1} + \gamma v_*(S_{t+1}) \mid S_t = s, A_t = a \right]$
+- **Bellman Optimality Equation for** $q_\ast$: $q_\ast(s, a) = \mathbb{E} \left[ R_{t+1} + \gamma v_\ast(S_{t+1}) \mid S_t = s, A_t = a \right]$
 
 **Optimal value functions**
 $$
-\begin{align}v_*(s) &= \max_{a \in \mathcal{A}(s)} q_{\pi_*}(s, a) \nonumber\\&= \max_a \mathbb{E}_{\pi_*} \left[ G_t \mid S_t = s, A_t = a \right] \nonumber\\&= \max_a \mathbb{E}_{\pi_*} \left[ R_{t+1} + \gamma G_{t+1} \mid S_t = s, A_t = a \right] \nonumber\\&= \max_a \mathbb{E} \left[ R_{t+1} + \gamma v_*(S_{t+1}) \mid S_t = s, A_t = a \right] \nonumber\\&= \max_a \sum_{s', r} p(s', r \mid s, a) \left[ r + \gamma v_*(s') \right]\nonumber\end{align}
+\begin{align}v_\ast(s) &= \max_{a \in \mathcal{A}(s)} q_{\pi_\ast}(s, a) \nonumber\\&= \max_a \mathbb{E}_{\pi_\ast} \left[ G_t \mid S_t = s, A_t = a \right] \nonumber\\&= \max_a \mathbb{E}_{\pi_\ast} \left[ R_{t+1} + \gamma G_{t+1} \mid S_t = s, A_t = a \right] \nonumber\\&= \max_a \mathbb{E} \left[ R_{t+1} + \gamma v_\ast(S_{t+1}) \mid S_t = s, A_t = a \right] \nonumber\\&= \max_a \sum_{s', r} p(s', r \mid s, a) \left[ r + \gamma v_\ast(s') \right]\nonumber\end{align}
 $$
 
 ### **Exercises**
 
 **3.25** 
-$v_*(s) = \max_{a} q_*(s, a)$
+$v_\ast(s) = \max_{a} q_\ast(s, a)$
 
 **3.26**
-$q_*(s, a) = \sum_{s', r} p(s', r \mid s, a) \left[ r + \gamma v_*(s') \right]$
+$q_\ast(s, a) = \sum_{s', r} p(s', r \mid s, a) \left[ r + \gamma v_\ast(s') \right]$
 
 **3.27**
-$\pi_*(s) = \arg\max_{a} q_*(s, a)$
+$\pi_\ast(s) = \arg\max_{a} q_\ast(s, a)$
 
 **3.28**
-$\pi_*(s) = \arg\max_{a} \sum_{s', r} p(s', r \mid s, a) \left[ r + \gamma v_*(s') \right]$
+$\pi_\ast(s) = \arg\max_{a} \sum_{s', r} p(s', r \mid s, a) \left[ r + \gamma v_\ast(s') \right]$
 
 **3.29 - Rewrite the Bellman equations for**:
 1.  $v_\pi(s)$ in terms of 3-arg $p(s' \mid s, a)$ and 2-arg reward $r(s,a)$:
@@ -220,11 +220,11 @@ $v_\pi(s) = \sum_a \pi(a \mid s) \left[ r(s, a) + \gamma \sum_{s'} p(s' \mid s, 
 2.  $q_\pi(s, a)$:
 $q_\pi(s, a) = r(s, a) + \gamma \sum_{s'} p(s' \mid s, a) \sum_{a'} \pi(a' \mid s') q_\pi(s', a')$
 
-3. $v_*(s)$
-$v_*(s) = \max_a \left[ r(s, a) + \gamma \sum_{s'} p(s' \mid s, a) v_*(s') \right]$
+3. $v_\ast(s)$
+$v_\ast(s) = \max_a \left[ r(s, a) + \gamma \sum_{s'} p(s' \mid s, a) v_\ast(s') \right]$
 
-4. $q_*(s, a)$
-$q_*(s, a) = r(s, a) + \gamma \sum_{s'} p(s' \mid s, a) \max_{a'} q_*(s', a')$
+4. $q_\ast(s, a)$
+$q_\ast(s, a) = r(s, a) + \gamma \sum_{s'} p(s' \mid s, a) \max_{a'} q_\ast(s', a')$
 
 > *As we discussed above, even if we have a complete and accurate model of the environment’s dynamics, it is usually not possible to simply compute an optimal policy by solving the Bellman optimality equation.*
 > 
@@ -438,7 +438,7 @@ Under the given $\pi$ approximate the action-value function.
 
 Start from some policy $\pi_0$:
 
-$\pi_0 \xRightarrow{\text{E}} q_{\pi_0} \xRightarrow{\text{I}} \pi_1 \xRightarrow{\text{E}} q_{\pi_1} \xRightarrow{\text{I}} \pi_2 \ \dots \ \xRightarrow{\text{I}} \pi_* \xRightarrow{\text{E}} q_* .$
+$\pi_0 \xRightarrow{\text{E}} q_{\pi_0} \xRightarrow{\text{I}} \pi_1 \xRightarrow{\text{E}} q_{\pi_1} \xRightarrow{\text{I}} \pi_2 \ \dots \ \xRightarrow{\text{I}} \pi_\ast \xRightarrow{\text{E}} q_\ast .$
 
 - **E** = complete policy evaluation via MC estimation of $q_\pi$
 - **I** = complete policy improvement by making $\pi$ greedy w.r.t. $Q$
